@@ -9,11 +9,11 @@
 
 `    if (userid % 2 == 1) {`
 
-            `// What learners with ODD userID's should see;`
+`// What learners with ODD userID's should see;`
 
    `} else {`
 
-            `// What learners with EVEN userID's should see`
+`// What learners with EVEN userID's should see`
 
    `}`
 
