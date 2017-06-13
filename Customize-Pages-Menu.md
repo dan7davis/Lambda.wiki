@@ -1,4 +1,4 @@
-# Add a Custom New "Page" in the Pages Nav Bar
+# Add a Custom New Page in the Pages Nav Bar
 
 Append a new page to the existing Page list
 
