@@ -4,7 +4,7 @@ Append a new page to the existing Page list
 
     ```javascript
    $(".course-tabs").append("<li><a>New Page</a></li>")
-```
+    ```
 
 OR
 
