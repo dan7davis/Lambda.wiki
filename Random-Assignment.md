@@ -3,7 +3,9 @@
 
 1. Locate the learner's edX ID in the DOM
 
-   `var domID = analytics.user()._getId();`
+```javascript
+var domID = analytics.user()._getId();
+```
 
 2. Use Modulo operator to assign learners into cohorts.
 
