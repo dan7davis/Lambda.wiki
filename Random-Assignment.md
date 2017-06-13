@@ -7,8 +7,8 @@
 
 2. Use Modulo operator to assign learners into cohorts.
 
-if (userid % 2 == 1) {
 ```javascript
+   if (userid % 2 == 1) {
             // What learners with ODD userID's should see;
    } else {
             // What learners with EVEN userID's should see
