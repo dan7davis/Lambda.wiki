@@ -6,7 +6,7 @@
    $(".course-tabs").append('<li><a>New Page</a></li>')
    ```
 
-##OR
+OR
 
 
 ##  Replace `<a>New Page</a>` with your desired HTML---in this case a search box:
