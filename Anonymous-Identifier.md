@@ -1,6 +1,8 @@
 Your iframe call should be like this: 
 
-`<iframe title="TITLE" id="pienapple_Search" src="https://LINK?anonId=%%USER_ID%%" frameborder="0" width="100%" height="1200px"></iframe>`
+```html
+<iframe title="TITLE" id="pienapple_Search" src="https://LINK?anonId=%%USER_ID%%" frameborder="0" width="100%" height="1200px"></iframe>
+```
 
 Add this function to your Javascript script to get the anonymous identifier:
 
