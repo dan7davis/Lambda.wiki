@@ -9,8 +9,7 @@ One problem of the current edX logging mechanism is that we only receive a log d
       XMLHttpRequest.prototype.send = function(data) {     
         console.log("[AJAX SEND CAUGHT]");
         //do something with this data
-        console.log("[CAUGHT DATA]: "+data);
-        origSend.call(this,data);
+        origSend.call(this,data); //lets not forget to send the data to its originally intended location
         };
     })();
   } else {
