@@ -6,15 +6,17 @@ Your iframe call should be like this:
 
 Add this function to your Javascript script to get the anonymous identifier:
 
-    `var getParameterByName = function (name, url) {`
-        `if (!url) url = window.location.href;`
-        `name = name.replace(/[\[\]]/g, "\\$&");`
-        `var regex = new RegExp("[?&]" + name + "(=([^&#]*)|&|#|$)"),`
-            `results = regex.exec(url);`
-        `if (!results) return null;`
-        `if (!results[2]) return '';`
-        `return decodeURIComponent(results[2].replace(/\+/g, " "));`
-    `};`
+    ```javascript
+        var getParameterByName = function (name, url) {
+        if (!url) url = window.location.href;
+        name = name.replace(/[\[\]]/g, "\\$&");
+        var regex = new RegExp("[?&]" + name + "(=([^&#]*)|&|#|$)"),
+            results = regex.exec(url);
+        if (!results) return null;
+        if (!results[2]) return '';
+        return decodeURIComponent(results[2].replace(/\+/g, " "));
+    };
+    ```
 
 Finally get the identifier:
 
