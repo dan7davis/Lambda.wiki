@@ -8,3 +8,5 @@
     + [Quiz Events](https://github.com/dan7davis/Lambda/wiki/edX-Log-Catching:-Quiz)
 3. [Experimentation](https://github.com/dan7davis/Lambda/wiki/experimentation)
     + [Random Assignment](https://github.com/dan7davis/Lambda/wiki/Random-Assignment)
+4. [Customize Interface](https://github.com/dan7davis/Lambda/wiki/interface)
+    + [Pages Bar](https://github.com/dan7davis/Lambda/wiki/Customize-Pages-Bar)
