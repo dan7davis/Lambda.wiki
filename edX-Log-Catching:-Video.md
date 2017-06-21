@@ -86,8 +86,97 @@ origSend.call(this,data);
 
 ```
 
-line you saw in Step 1 does the trick. 
+line you saw in Step 1 does the trick. Do not forget this line!!
 
 
 ## Example
 
+#### Important: edX Studio Issue
+
+It is important to note that this method causes problems in edX studio, the backend development environment for creating and editing edX courses.
+
+To mitigate this, we check to see if the current page is in studio or not and wrap the entire function in an `if` statement.
+
+
+#### The Code
+
+The following code tracks the total amount of time a learner watches video on a given page.
+
+We first define the `splitParamString` function like in Step 2 above, then define the XHR listen and send function (with the edX studio `if` statement included), and finally use an `addUp` function which takes the arrays comprised of all pause and play events and finds the total duration by subtracting the time of all play events from the time of all pause events.
+
+```javascript
+
+function splitParamString(input) {
+    if(input == null){
+      return {};
+    }
+    var params = input.split("&");
+    var paramObject = {};
+    params.forEach(function(element) {
+      var keyValue = element.split("=");
+      paramObject[keyValue[0]]=keyValue[1];
+    });
+    return paramObject;
+  }
+  
+  //Goal: log all data that is sent in xhr post requests to console before they are sent
+  //Code snippet inspired by: http://stackoverflow.com/questions/25335648/how-to-intercept-all-ajax-requests-made-by-different-js-libraries
+  var vidlog;
+  var plays = [];
+  var pauses = [];
+  var durVid;
+  var vidSum = [];
+  var url = document.URL;
+
+  // This will break studio if it runs inside of it, so this IF statement make it so the XHR intercept only fires if not in studio
+  if ( url.includes('studio') === false) {
+    (function() {
+      var origSend = XMLHttpRequest.prototype.send;
+      XMLHttpRequest.prototype.send = function(data) {     
+        //console.log("[AJAX SEND CAUGHT]");
+        //console.log("[CAUGHT DATA]"+data);
+        vidlog = splitParamString(data);
+        vidlog.time = new Date();
+        //console.log(vidlog);
+        if (vidlog.event_type === "play_video") {
+          plays.push(vidlog.time);
+          addUp();
+          //console.log('%c TimeSite: %d', 'background: green; color: white; display: block;', timeSite);
+        } else if (vidlog.event_type === "pause_video") {
+          pauses.push(vidlog.time);
+          addUp();
+        }
+        origSend.call(this,data);
+        };
+    })();
+  } else {
+    console.log("You're in studio.")
+  };
+
+
+// Takes the Pauses and Plays arrays and finds total duration between play and pause events
+function addUp() {
+  for (i=0; i<= pauses.length-1; i++) {
+    vidSum[i] = pauses[i] - plays[i];
+  };
+  durVid = vidSum.reduce(add, 0) / 1000;
+  //console.log(durVid);
+  if (durVid >= 30 ) {
+    datas.vidID = vidlog.event.split("%")[5];
+    log();
+    get_data();
+    //console.log(datas);
+  } else if (durVid < 30) {
+    //console.log("not finished yet");
+  }
+};
+
+
+// Returns the Sum of an Array
+function add(a, b) {
+    return a + b;
+};
+
+
+
+```
