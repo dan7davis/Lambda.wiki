@@ -133,15 +133,12 @@ function splitParamString(input) {
     (function() {
       var origSend = XMLHttpRequest.prototype.send;
       XMLHttpRequest.prototype.send = function(data) {     
-        //console.log("[AJAX SEND CAUGHT]");
-        //console.log("[CAUGHT DATA]"+data);
+        //console.log("[CAUGHT XHR DATA] :"+" "+data);
         vidlog = splitParamString(data);
         vidlog.time = new Date();
-        //console.log(vidlog);
         if (vidlog.event_type === "play_video") {
           plays.push(vidlog.time);
           addUp();
-          //console.log('%c TimeSite: %d', 'background: green; color: white; display: block;', timeSite);
         } else if (vidlog.event_type === "pause_video") {
           pauses.push(vidlog.time);
           addUp();
@@ -160,14 +157,9 @@ function addUp() {
     vidSum[i] = pauses[i] - plays[i];
   };
   durVid = vidSum.reduce(add, 0) / 1000;
-  //console.log(durVid);
-  if (durVid >= 30 ) {
-    datas.vidID = vidlog.event.split("%")[5];
-    log();
-    get_data();
-    //console.log(datas);
-  } else if (durVid < 30) {
-    //console.log("not finished yet");
+  if (durVid >= 30 ) { // Under the assumption that "completing" a video is to watch 30 seconds of it
+    // datas.vidID = vidlog.event.split("%")[5]; 
+    // Stores the video ID of this video now that is has been "completed"
   }
 };
 
