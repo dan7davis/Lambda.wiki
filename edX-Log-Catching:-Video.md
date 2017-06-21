@@ -27,7 +27,7 @@ The following function listens for XHR and sends along the original request (Ste
 
 #### 2. Reading and Parsing the XHR
 
-In the above function, we don't do anything with the XHR which we listened for and heard. But we want to know what was inside of that request, so we need to parse it. To do so, fe first create a function to parse XHR with the format used by edX:
+In the above function, we don't do anything with the XHR which we listened for and heard. But we want to know what was inside of that request, so we need to parse it. To do so, fe first create a function to parse XHRs with the format used by edX:
 
 ```javascript
 
@@ -43,5 +43,23 @@ In the above function, we don't do anything with the XHR which we listened for a
     });
     return paramObject;
   }
+
+```
+
+Now that we have the parsing function, we can properly read the edX XHRs. Before the `origSend.call(this,data);` line in the Listener function, we add our parsing function to parse the data within the XHR.
+
+```javascript
+let parsedContent = splitParamString(data);
+```
+
+The value of `parsedContent` will look something like this:
+
+```json
+{
+  "event_type": "play_video",
+  "event": "%7B%22id%22%3A%228e2b63481ff14f0e8140c509ac74b1f4%22%2C%22code%22%3A%223_yD_cEKoCk%22%2C%22currentTime%22%3A11.667956020980835%7D",
+  "page": "https%3A%2F%2Fpreview.edge.edx.org%2Fcourses%2Fcourse-v1%3ADelftX%2BDD.002x%2B2017%2Fcourseware%2F4c59ffa0c5824722877cdf837f87469d%2Fc251bdf981d64978b4afd8ce952f7b8a%2F7%3Factivate_block_id%3Dblock-v1%253ADelftX%252BDD.002x%252B2017%252Btype%2540vertical%252Bblock%25405297a0c4bf6548adb07e931f264f8506",
+  "time": "2017-06-21T08:48:19.434Z"
+}
 
 ```
