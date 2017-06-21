@@ -63,7 +63,7 @@ The value of `parsedContent` will look something like this:
 
 ```
 
-Keep in mind that not all XHR data will be related to video. So in order to isolate certain events, you can specify then with the following `if` statement to run after the data has been parse:
+Keep in mind that not all XHR data will be related to video. So in order to isolate certain events, you can specify then with the following `if` statement to run after the data has been parsed:
 
 ```javascript
 
@@ -75,5 +75,19 @@ if (vidlog.event_type === "play_video") {
 
 ```
 
+#### 3. Send XHR to Original Destination
 
+To ensure that the XHR reaches its original destination safe and sound, the 
+
+
+
+```javascript
+origSend.call(this,data);
+
+```
+
+line you saw in Step 1 does the trick. 
+
+
+## Example
 
