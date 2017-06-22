@@ -18,6 +18,7 @@ This is what the setup looks like in action:
 
 ![edxpage](https://github.com/dan7davis/Lambda/blob/master/Images/edxCap.png)
 
-And then reference it in a RAW HTML component with ```html
+And then reference it in a RAW HTML component with 
+```html
 <script src="/static/pbref.js"></script>
 ```
