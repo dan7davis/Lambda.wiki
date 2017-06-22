@@ -12,8 +12,12 @@ The solution I found to work best has three steps:
 
 ## Example
 
-1. ![textpage](https://github.com/dan7davis/Lambda/blob/master/Images/browserFile.png?raw=true)
+This is what the setup looks like in action:
 
-2. ![edxpage](https://github.com/dan7davis/Lambda/blob/master/Images/edxCap.png)
+![textpage](https://github.com/dan7davis/Lambda/blob/master/Images/browserFile.png?raw=true)
 
-3. Then reference it in a RAW HTML component with `<script src="/static/pbref.js"></script>`
+![edxpage](https://github.com/dan7davis/Lambda/blob/master/Images/edxCap.png)
+
+And then reference it in a RAW HTML component with ```html
+<script src="/static/pbref.js"></script>
+```
