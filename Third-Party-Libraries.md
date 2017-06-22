@@ -12,4 +12,4 @@ The solution I found to work best has three steps:
 
 ## Example
 
-1. 
+1. ![textpage](https://github.com/dan7davis/Lambda/blob/master/Images/browserFile.png?raw=true)
