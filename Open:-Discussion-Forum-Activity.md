@@ -1,4 +1,4 @@
-###Scrape the DOM somehow?
+### Scrape the DOM somehow?
 
 In order to see the amount of posts by a given user, you can go to this URL:
 
