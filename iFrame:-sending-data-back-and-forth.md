@@ -17,3 +17,44 @@ The server (i.e. the edx.org server) needs to be configured to allow CORS, by de
 ## `window.postMessage`
 
 [`window.postMessage`](https://developer.mozilla.org/en-US/docs/Web/API/Window/postMessage) is part of the HTML5 API that can be used to send messages between windows/frames (in our case the browser window showing `edx.org` content and the embedded `iframe` with our intervention) across domains. Most importantly, this happens on the client-side, it does not matter what kind of security restrictions the server has. The idea is as follows: we embed a piece of JavaScript through a custom HTML element on our edx course. This piece of JavaScript can then make the call to `edx.org`, receive the data and send it via `window.postMessage` to the `iframe`. This code is only triggered when the `iframe` sends a message through `window.postMessage` that requests it. The advantage is lack of server involvement, the disadvantage is that two pieces of code have to be maintained: the script embedded in our custom HTML element and the piece of code within the `iframe`.
+
+Concretely, lets assume a search engine wants to show edx forum search results in the `iframe`. Embedded is the following custom HTML snippet (via `<script>..</script>`) on the edx page:
+
+```javascript
+window.addEventListener("message", receiveMessage, false);
+
+function receiveMessage(event)
+{
+  	console.log("[edx page] Message received, query is: "+event.data);
+  	console.log("[edx page] Querying the edx forum ... ");
+
+        //the query was sent by the iframe, lets construct a call to edx forum search
+        //note that this will only work with this url from within an edge.edx.org course,
+        //adapt the url if a live edx course is used
+  	var query = event.data;
+	var url = "https://edge.edx.org/courses/course-v1:DelftX+DD.003x+2017/discussion/forum/search?ajax=1&format=json&text="+query;
+    
+        //make an ajax request, if that is successful use postMessage to send the result (json) to the iframe
+	$.ajax({url: url, 
+          success: function(result){
+          console.log("[edx page] Sending data to pienapple: "+result);
+          var objString = JSON.stringify(result);
+          console.log("[edx page] object JSONIFIED: "+objString);
+          event.source.postMessage(objString,event.origin);
+    }});
+}
+```
+
+Inside the `iframe` we have a similar setup, with a listener on the window, waiting for incoming messages:
+
+```javascript
+/* always check whether the origin is the intended edx page for security */
+window.addEventListener('message', function (event) {
+    console.log("[pienapple-front]" + event.data);
+    console.log("[pienapple-front]" + event.origin);
+    
+    var objString = event.data;
+    
+}, false);
+```
+This works in general fairly well, though some browsers (e.g. [Firefox](https://bugzilla.mozilla.org/show_bug.cgi?id=1120502)) may not work as expected immediately.
