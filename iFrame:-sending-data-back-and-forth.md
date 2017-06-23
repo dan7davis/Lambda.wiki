@@ -75,3 +75,7 @@ window.addEventListener('message', function (event) {
 }, false);
 ```
 This works in general fairly well, though some browsers (e.g. [Firefox](https://bugzilla.mozilla.org/show_bug.cgi?id=1120502)) may not work as expected immediately.
+
+
+# Troubleshooting
+- Is your `iframe` included in edx with a `https` prefix (instead of `http`)?
