@@ -78,4 +78,4 @@ This works in general fairly well, though some browsers (e.g. [Firefox](https://
 
 
 # Troubleshooting
-- Is your `iframe` included in edx with a `https` prefix (instead of `http`)?
+- Is your `iframe` included in edx with a `https` prefix (`http` does not work for security reasons)?
