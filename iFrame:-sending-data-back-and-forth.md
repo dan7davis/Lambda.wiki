@@ -48,13 +48,30 @@ function receiveMessage(event)
 Inside the `iframe` we have a similar setup, with a listener on the window, waiting for incoming messages:
 
 ```javascript
-/* always check whether the origin is the intended edx page for security */
 window.addEventListener('message', function (event) {
     console.log("[pienapple-front]" + event.data);
     console.log("[pienapple-front]" + event.origin);
+
+    //are we receiving events from the right source?
+    if (event.origin != "https://edge.edx.org" && event.orgin != "https://edx.org")
+        return;
     
-    var objString = event.data;
+    var json = JSON.parse(event.data);
     
+    var entries = json.discussion_data.length;
+    console.log("[pienapple-front] Number of discussion entries: " + entries);
+
+    for (let i = 0; i < entries; i++) {
+        var t = json.discussion_data[i].title;
+        var b = json.discussion_data[i].body;
+
+        //the absolute URL of the discussion entry needs to be reconstructed (TODO: test this bit!)
+        var u = event.origin + "/courses/" + json.discussion_data[i].course_id + "/discussion/forum/" + json.discussion_data[i].commentable_id + "/threads/" + json.discussion_data[i].id;
+
+        console.log("[pienapple-front] " + t);
+        console.log("[pienapple-front] " + b);
+        console.log("[pienapple-front] " + u);
+    }
 }, false);
 ```
 This works in general fairly well, though some browsers (e.g. [Firefox](https://bugzilla.mozilla.org/show_bug.cgi?id=1120502)) may not work as expected immediately.
