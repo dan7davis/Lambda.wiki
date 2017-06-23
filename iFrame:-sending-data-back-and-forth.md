@@ -79,3 +79,4 @@ This works in general fairly well, though some browsers (e.g. [Firefox](https://
 
 # Troubleshooting
 - Is your `iframe` included in edx with a `https` prefix (`http` does not work for security reasons)?
+- If messages don't make it to the parent/child window, check whether `postMessage` has the correct domain (including sub-domain) set; there is a difference between `edx.org` and `edge.edx.org`
