@@ -13,5 +13,5 @@
     + [Third Party Libraries](https://github.com/dan7davis/Lambda/wiki/Third-Party-Libraries)
 5. [Open Issues](https://github.com/dan7davis/Lambda/wiki/Open-Issues)
     + [Discussion Forum Logging](https://github.com/dan7davis/Lambda/wiki/Open:-Discussion-Forum-Activity)
-6. [lambda products](https://github.com/dan7davis/Lambda/wiki/lambda-products)
-    + [retrieval practice](https://github.com/dan7davis/Lambda/wiki/retrieval-practice)
+6. [Open-Sourced Products](https://github.com/dan7davis/Lambda/wiki/lambda-products)
+    + [Retrieval Practice](https://github.com/dan7davis/Lambda/wiki/retrieval-practice)
